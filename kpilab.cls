@@ -181,21 +181,31 @@
 % }}}} LISTING
 
 
+
 % {{{{ Tables (ДСТУ 3008:2015, п. 7.6)
-% Usage:
-%   \begin{dstutable}{Назва таблиці}{tab:label}{lccL}
-	%   Шар & Форма & Параметри & Опис \\          <- перший рядок = головка
-	%   Conv2D & (None, 28, 28, 16) & 160 & Текст \\ \hline
-	%   \end{dstutable}
+% 
+% Example:
+%   \begin{dstutable}{Назва таблиці}{tb:label}{|l|c|L|C|}
+%		Col1 & Col2 & Col3 & Col4 \\			% Table header, ends with \\
+%		val1 & val2 & val3 & val4 \\ \hline		% Row ends with \\ \hline
+%   \end{dstutable}
 % The header is repeated automatically on every page, continuation parts get
 % "Продовження таблиці N" without the title, and the table never leaves the margins.
-% Column types: l c r (as usual), L / C = column that wraps text and takes the
-% remaining width (at least one L or C is required).
+% 
+% Column types:
+% - Default "l", "c", "r" or "p{2.5cm}"
+% - "L" and "C" = column that wraps text and takes the remaining width (at
+%   least one L or C is required).
+% - "A" - How much width column will have from total width of all "A"'s
+%   combined. For example, if we have 3 columns with "A" it means, in total, we
+%   have 3, one of them can take 0.6 from 3, other 0.8 from 3, and last 1.6.
+
 \RequirePackage{array}
 \RequirePackage{xltabular}
 
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{A}[1]{>{\hsize=#1\hsize\raggedright\arraybackslash}X}
 
 \makeatletter
 \newenvironment{dstutable}[3]
@@ -224,6 +234,8 @@
 }
 \makeatother
 % }}}} TABLES
+
+
 
 % \usepackage[backend=biber, style=gost-numeric, sorting=none]{biblatex}
 % \addbibresource{ref.bib}
